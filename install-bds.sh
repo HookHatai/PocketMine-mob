@@ -127,9 +127,11 @@ else
     if [[ -x "$HOME/bds/bedrock_server" ]]; then
       echo 'Найдена существующая установка BDS. Повторно архив не скачиваю; настраиваю команды управления...'
       if [[ ! -f "$HOME/bds/compat/usr/lib/x86_64-linux-gnu/libssl.so.1.1" ]]; then
-        echo 'Не найдена совместимая libssl.so.1.1 в ~/bds/compat.'
-        echo 'Сначала восстанови библиотеку из README_BSD.md; существующие файлы оставлены без изменений.'
-        exit 1
+        echo 'Добавляю совместимую libssl.so.1.1 в ~/bds/compat...'
+        curl -fL --retry 3 "$SSL_COMPAT_URL" -o "$HOME/bds/libssl1.1.deb"
+        mkdir -p "$HOME/bds/compat"
+        dpkg-deb -x "$HOME/bds/libssl1.1.deb" "$HOME/bds/compat"
+        rm -f "$HOME/bds/libssl1.1.deb"
       fi
       if [[ ! -f "$HOME/bds/start.sh" ]]; then
         cat > "$HOME/bds/start.sh" <<'EOF'
