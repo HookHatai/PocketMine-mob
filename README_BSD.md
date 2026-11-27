@@ -6,19 +6,25 @@
 
 ## Установка одной командой
 
-На чистой Ubuntu x86-64 выполни:
+После того как `install-bds.sh` будет добавлен в корень GitHub-репозитория, установка на чистой Ubuntu выполняется одной строкой:
 
 ```bash
-git clone https://github.com/HookHatai/PocketMine-mob.git && cd PocketMine-mob && bash install-ubuntu.sh
+git clone https://github.com/HookHatai/PocketMine-mob.git && cd PocketMine-mob && bash install-bds.sh
 ```
 
-Установщик скачает BDS 1.11.1.2, проверит SHA-256 архива, добавит совместимую `libssl.so.1.1` локально в папку сервера и создаст команды управления.
-
-Если репозиторий уже склонирован, обнови его и запусти установщик:
+Сейчас файл установщика ещё нужно скопировать в репозиторий. Из Ubuntu под WSL скопируйте подготовленный скрипт так:
 
 ```bash
-cd ~/PocketMine-mob && git pull && bash install-ubuntu.sh
+cp /mnt/c/Users/miri2/Documents/Codex/2026-11-27/pocketmine-1-6-x-bds-install/install-bds.sh ~/PocketMine-mob/install-bds.sh
 ```
+
+Затем запускайте его из уже клонированной папки:
+
+```bash
+cd ~/PocketMine-mob && bash install-bds.sh
+```
+
+Установщик остановится, если `~/bds` уже существует, чтобы не затронуть мир и настройки. Перед повторной установкой сохраните или удалите эту папку.
 
 ## Установка с чистого листа
 
