@@ -27,7 +27,7 @@ pkg update -y && pkg install -y git && git clone https://github.com/HookHatai/Po
 
 Чтобы выйти из консоли, не останавливая сервер: нажми Ctrl+B, затем D.
 
-## Установка на Ubuntu (WSL или Linux x86_64)
+## Установка BDS на Ubuntu x86-64
 
 Выполни одну команду:
 
@@ -35,27 +35,13 @@ pkg update -y && pkg install -y git && git clone https://github.com/HookHatai/Po
 git clone https://github.com/HookHatai/PocketMine-mob.git && cd PocketMine-mob && bash install-ubuntu.sh
 ```
 
-Установщик скачивает проверенный архив PHP 7.0.3 ZTS и PocketMine-MP 1.6.2dev, проверяет SHA-256 и создаёт команды управления.
+Установщик скачивает BDS 1.11.1.2, проверяет SHA-256 и создаёт команды `bdsstart`, `bdsconsole` и `bdsstop`. Настройки сервера находятся в `~/bds/server.properties`; подробности — в [README_BSD.md](README_BSD.md).
 
-### Управление сервером в Ubuntu
-
-- `pmstart` — запуск сервера.
-- `pmconsole` — открыть консоль.
-- `pmstop` — штатно остановить сервер.
-
-### Обновление установщика
+Для PocketMine 1.6.2dev на Ubuntu используй отдельный установщик:
 
 ```bash
-cd ~/PocketMine-mob && git pull
+git clone https://github.com/HookHatai/PocketMine-mob.git && cd PocketMine-mob && bash install-pocketmine-ubuntu.sh
 ```
-
-### Удаление репозитория установщика
-
-```bash
-rm -rf ~/PocketMine-mob
-```
-
-Эта команда удаляет только папку с установщиком. Установленный сервер в `~/pocketmine-162dev-ubuntu-x64` остаётся.
 
 ## Установка через Windows PowerShell
 
