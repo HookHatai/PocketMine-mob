@@ -39,7 +39,7 @@ sudo apt-get install -y ca-certificates curl unzip tmux nano "$CURL_LIB" "$SSL_L
 mkdir -p "$HOME/bds" "$HOME/.local/bin"
 cd "$HOME/bds"
 curl -fL --retry 3 "https://github.com/HookHatai/PocketMine-mob/releases/download/v1.11.1.2-BDS/bedrock-server-1.11.1.2.zip" -o server.zip
-echo "3af78d4b61104c629e419ed7be5d9a731863922f72e1f2f383e0a0578c92d05e  server.zip" | sha256sum -c -
+echo "bcf122ac179235b9b2b590addcc736b11a50497573309bcec71526e55f76bc63  server.zip" | sha256sum -c -
 unzip -oq server.zip
 test -f bedrock_server
 chmod +x bedrock_server
