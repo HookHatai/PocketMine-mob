@@ -32,7 +32,7 @@ esac
 
 TAG='v1.11.1.2-BDS'
 ZIP='bedrock-server-1.11.1.2.zip'
-SHA256='3af78d4b61104c629e419ed7be5d9a731863922f72e1f2f383e0a0578c92d05e'
+SHA256='bcf122ac179235b9b2b590addcc736b11a50497573309bcec71526e55f76bc63'
 SSL_COMPAT_URL='https://archive.ubuntu.com/ubuntu/pool/main/o/openssl/libssl1.1_1.1.1f-1ubuntu2.24_amd64.deb'
 URL="https://github.com/HookHatai/PocketMine-mob/releases/download/${TAG}/${ZIP}"
 ARCH="$(uname -m)"
