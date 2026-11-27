@@ -123,7 +123,32 @@ else
   [[ -r /etc/os-release ]] || { echo 'Не удалось определить дистрибутив Linux.'; exit 1; }
   . /etc/os-release
   [[ "$ID" == ubuntu || "$ID" == debian ]] || { echo 'Этот установщик предназначен для Ubuntu или Debian.'; exit 1; }
-  if [[ -e "$HOME/bds" ]]; then echo "Каталог $HOME/bds уже существует. Чтобы не затронуть его, установка остановлена."; exit 1; fi
+  if [[ -e "$HOME/bds" ]]; then
+    if [[ -x "$HOME/bds/bedrock_server" ]]; then
+      echo 'Найдена существующая установка BDS. Повторно архив не скачиваю; настраиваю команды управления...'
+      if [[ ! -f "$HOME/bds/compat/usr/lib/x86_64-linux-gnu/libssl.so.1.1" ]]; then
+        echo 'Не найдена совместимая libssl.so.1.1 в ~/bds/compat.'
+        echo 'Сначала восстанови библиотеку из README_BSD.md; существующие файлы оставлены без изменений.'
+        exit 1
+      fi
+      if [[ ! -f "$HOME/bds/start.sh" ]]; then
+        cat > "$HOME/bds/start.sh" <<'EOF'
+#!/usr/bin/env bash
+set -e
+cd "$(dirname "$0")"
+export LD_LIBRARY_PATH="$PWD/compat/usr/lib/x86_64-linux-gnu:$PWD${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+exec ./bedrock_server
+EOF
+        chmod +x "$HOME/bds/start.sh"
+      fi
+      command -v tmux >/dev/null || { echo 'Не найден tmux. Установи его: sudo apt-get install -y tmux'; exit 1; }
+      write_linux_commands
+      echo 'Готово. Команды: bdsstart, bdsconsole, bdsstop'
+      exit 0
+    fi
+    echo "Каталог $HOME/bds уже существует, но bedrock_server не найден. Ничего не удаляю и не перезаписываю."
+    exit 1
+  fi
   SUDO=()
   if [[ "$(id -u)" -ne 0 ]]; then command -v sudo >/dev/null || { echo 'Установи sudo или запусти скрипт от root.'; exit 1; }; SUDO=(sudo); fi
   echo '[1/5] Обновляю список пакетов...'
